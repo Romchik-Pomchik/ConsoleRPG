@@ -40,6 +40,25 @@ public class Hero extends Entity {
         }
     } 
 
+    public void loseExp(int amount){
+        this.exp -= amount;
+        System.out.println("You lost " + amount + "experience");
+
+        while(this.exp < 0){
+            if(this.level > 1){
+                this.level--;
+                this.exp += 100;
+                this.maxHp -= 20;
+                this.damage -= 5;
+                System.out.println("Level lowered, you loser");
+            } else {
+                this.exp = 0;
+                break;
+            }
+        }
+        System.out.println("Current level: " + this.level + ". ( Experience: " + this.exp + "/100)");
+    }
+
     public void addGold(int amount){
         this.gold += amount;
         System.out.println("Received " + amount + " gold");
