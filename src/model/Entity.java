@@ -7,8 +7,12 @@ public abstract class Entity{
     protected int damage;
     protected int defense;
 
-    public Entity(String name, int hp, int maxHp, int damage, int defense){
+    public Entity(String name, int maxHp, int damage, int defense){
+        this.name = name;
+        this.maxHp = maxHp;
         this.hp = maxHp;
+        this.damage = damage;
+        this.defense = defense;
     }
 
     public void attack(Entity target){
