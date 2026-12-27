@@ -18,25 +18,25 @@ public class Hero extends Entity {
 
     @Override
     public void attack(Entity target){
-        if (isRogue){
-            Random random = new Random();
-            if(random.nextInt(100) > 25){
-                System.out.println(this.name + "deals Critical damage!");
+        if (this.isRogue && new Random().nextInt(100) < 25){
+                System.out.println("CRITICAL DAMAGE! " + this.name + " finds a vulnerable spot on the " + target.getName() + "!");
                 target.takeDamage(this.damage * 2);
-            }
-            else super.attack(target);
+        } else {
+            super.attack(target);
         }
-        else super.attack(target);
     }
 
     public void gainExp(int amount){
         this.exp += amount;
-        if (exp >= 100){
+        System.out.println("Experienced gained: " + amount + ". (Current experience: " + this.exp + "/100)");
+
+        while (this.exp >= 100){
             this.level++;
             this.exp -= 100;
             this.maxHp += 20;
             this.damage += 5;
-            System.out.println("Level up!");
+            //this.hp = this.maxHp;
+            System.out.println("Level up! Stats increased!");
         }
     } 
 
@@ -46,12 +46,12 @@ public class Hero extends Entity {
     }
 
     public int getLevel(){
-        return this.level;
+        return level;
     }
     public int getExp(){
-        return this.exp;
+        return exp;
     }
     public int getGold(){
-        return this.gold;
+        return gold;
     }
 }

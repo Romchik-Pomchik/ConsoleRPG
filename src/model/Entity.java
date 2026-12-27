@@ -23,7 +23,7 @@ public abstract class Entity{
     public void takeDamage(int incomingDamage){
         int actualDamage = Math.max(1, incomingDamage - this.defense);
         this.hp = Math.max(0, this.hp - actualDamage); 
-        System.out.println(this.name + " took " + actualDamage + " damage, "+this.hp + " health remaining");
+        System.out.println(this.name + " took " + actualDamage + " damage. (Remaining HP: " + this.hp + "/" + this.maxHp + ")");
     }
 
     public boolean isAlive(){
@@ -31,19 +31,19 @@ public abstract class Entity{
     }
 
     public String getName(){
-        return this.name;
+        return name;
     }
     public int getHp(){
-        return this.hp;
+        return hp;
     }
     public int getMaxHP(){
         return maxHp;
     }
     public int getDamage(){
-        return this.damage;
+        return damage;
     }
     public int getDefense(){
-        return this.defense;
+        return defense;
     }
 
 }
