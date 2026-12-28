@@ -66,6 +66,11 @@ public class Hero extends Entity {
         System.out.println("Current level: " + this.level + ". ( Experience: " + this.exp + "/100)");
     }
 
+    public void revive(){
+        this.hp = maxHp/4;
+        System.out.println("Some wandered dragged you to the village\n" + "You wakes up (HP: " + this.hp +"/" + this.maxHp + ")");
+    }
+
     public void addGold(int amount){
         this.gold += amount;
         System.out.println("Received " + amount + " gold");
