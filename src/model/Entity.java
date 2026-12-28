@@ -16,7 +16,7 @@ public abstract class Entity{
     }
 
     public void attack(Entity target){
-        System.out.println(this.name + "hits, " + target.getName() + " takes damage");
+        System.out.println(this.name + " hits, " + target.getName() + " takes damage");
         target.takeDamage(this.damage);
     }
 
