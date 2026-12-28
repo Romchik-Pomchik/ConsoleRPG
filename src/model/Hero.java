@@ -6,7 +6,7 @@ public class Hero extends Entity {
     private int level;
     private int exp;
     private int gold;
-    private boolean isRogue; // true - bandit, false - warrior
+    private boolean isRogue; // true - rogue, false - warrior
     
     public Hero(String name, int maxHP, int damage, int defense, boolean isRogue){
         super(name, maxHP, damage, defense);
